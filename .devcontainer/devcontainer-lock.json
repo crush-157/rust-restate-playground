@@ -1,0 +1,27 @@
+{
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "1.4.1",
+      "resolved": "ghcr.io/devcontainers/features/go@sha256:2f2ed290df9a5f1841340b14cb8a287cf0574a816967dd84dcfe42fdd97b897e",
+      "integrity": "sha256:2f2ed290df9a5f1841340b14cb8a287cf0574a816967dd84dcfe42fdd97b897e"
+    },
+    "ghcr.io/guiyomh/features/goreleaser:0": {
+      "version": "0.1.1",
+      "resolved": "ghcr.io/guiyomh/features/goreleaser@sha256:eba46940bb2064c6595f0d724b6fbf9f880a23306f2be65de6555173d7ff7c92",
+      "integrity": "sha256:eba46940bb2064c6595f0d724b6fbf9f880a23306f2be65de6555173d7ff7c92"
+    },
+    "ghcr.io/mrsimonemms/devcontainers/cobra-cli:1": {
+      "version": "1.1.0",
+      "resolved": "ghcr.io/mrsimonemms/devcontainers/cobra-cli@sha256:7a5f59e7c0ea2121606e3382500ef54e3e4aefd1b404d0cfeb8a4a4bf2db025c",
+      "integrity": "sha256:7a5f59e7c0ea2121606e3382500ef54e3e4aefd1b404d0cfeb8a4a4bf2db025c",
+      "dependsOn": [
+        "ghcr.io/devcontainers/features/go:1"
+      ]
+    },
+    "ghcr.io/mrsimonemms/devcontainers/restate:1": {
+      "version": "1.0.0",
+      "resolved": "ghcr.io/mrsimonemms/devcontainers/restate@sha256:6f4fac41bfd922eb2ac492984f5d1182e0ae99931ff82ff9228eb85a99cbdb7d",
+      "integrity": "sha256:6f4fac41bfd922eb2ac492984f5d1182e0ae99931ff82ff9228eb85a99cbdb7d"
+    }
+  }
+}

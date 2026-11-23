@@ -1,0 +1,18 @@
+{
+  "name": "devcontainer",
+  "image": "ghcr.io/mrsimonemms/devcontainers/full",
+  "features": {
+    "ghcr.io/mrsimonemms/devcontainers/cobra-cli:1": {},
+    "ghcr.io/guiyomh/features/goreleaser:0": {},
+    "ghcr.io/mrsimonemms/devcontainers/restate:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [],
+      "settings": {}
+    }
+  },
+  "containerEnv": {
+    "GIT_REPO": "github.com/mrsimonemms/restate-playground"
+  }
+}
