@@ -12,31 +12,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM golang AS builder
-ARG GIT_COMMIT
-ARG GIT_REPO="github.com/mrsimonemms/restate-playground"
-ARG PROJECT_NAME="restate-playground"
-ARG VERSION
-ENV CGO_ENABLED=0
-ENV GOOS=linux
-ENV GOCACHE=/go/.cache
-ENV PROJECT_NAME="${PROJECT_NAME}"
-USER 1000
-WORKDIR /go/app
-COPY --chown=1000:1000 . .
-RUN go build \
-  -ldflags \
-  "-w -s -X $GIT_REPO/cmd.Version=$VERSION -X $GIT_REPO/cmd.GitCommit=$GIT_COMMIT" \
-  -o /go/bin/app
-COPY --from=cosmtrek/air /go/bin/air /go/bin/air
-ENTRYPOINT [ "air" ]
+FROM rust:1 AS builder
+WORKDIR /app
+COPY Cargo.toml Cargo.lock ./
+COPY src ./src
+RUN cargo build --release --locked
 
-FROM scratch
+FROM gcr.io/distroless/cc-debian12:nonroot
 ARG GIT_COMMIT
 ARG VERSION
 ENV GIT_COMMIT="${GIT_COMMIT}"
 ENV VERSION="${VERSION}"
 WORKDIR /app
-COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
-COPY --from=builder /go/bin/app /app
+COPY --from=builder /app/target/release/rust-restate-playground /app/app
+EXPOSE 9080
 ENTRYPOINT [ "/app/app" ]

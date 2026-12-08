@@ -32,26 +32,25 @@ jobs:
         with:
           fetch-depth: 0 # Required for pre-commit to be able scan history
 
-      - name: Set up Go
-        uses: actions/setup-go@v6
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
         with:
-          go-version-file: go.mod
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
 
       - uses: actions/setup-python@v6
         with:
           python-version: 3.x
 
-      - name: Install dependencies
-        run: go install ./...
+      - name: cargo fmt
+        run: cargo fmt --all --check
 
-      - name: go-vet
-        run: go vet -v ./...
+      - name: cargo clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
 
-      - name: go-test
-        run: go test -v ./...
-
-      - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9
+      - name: cargo test
+        run: cargo test --locked
 
       - uses: pre-commit/action@v3.0.1
 
@@ -63,7 +62,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # Required for goreleaser changelog to work correctly
+          fetch-depth: 0
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -119,7 +118,6 @@ jobs:
 
           echo "container_tagged_image=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
           echo "commit_id=${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
-          echo "gitRepo=github.com/${GITHUB_REPOSITORY}" >> "$GITHUB_OUTPUT"
 
       - name: Build and push
         uses: docker/build-push-action@v7
@@ -127,24 +125,8 @@ jobs:
           context: .
           build-args: |
             GIT_COMMIT=${{ steps.docker.outputs.commit_id }}
-            GIT_REPO=${{ steps.docker.outputs.gitRepo }}
             VERSION=${{ steps.docker.outputs.version }}
           platforms: ${{ steps.docker.outputs.platforms }}
           push: ${{ steps.docker.outputs.push }}
           tags: ${{ steps.docker.outputs.image_name }},${{ steps.docker.outputs.container_tagged_image }}
 
-      - name: Set up Go
-        if: steps.branch-name.outputs.is_tag == 'true'
-        uses: actions/setup-go@v6
-        with:
-          go-version: '>=1.20.0'
-
-      - name: Run GoReleaser
-        if: steps.branch-name.outputs.is_tag == 'true'
-        uses: goreleaser/goreleaser-action@v7
-        with:
-          version: latest
-          args: release --clean
-        env:
-          GIT_REPO: ${{ steps.docker.outputs.gitRepo }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

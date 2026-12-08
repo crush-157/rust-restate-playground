@@ -2,20 +2,23 @@
   "name": "devcontainer",
   "image": "ghcr.io/mrsimonemms/devcontainers/full",
   "features": {
-    "ghcr.io/mrsimonemms/devcontainers/cobra-cli:1": {},
-    "ghcr.io/guiyomh/features/goreleaser:0": {},
+    "ghcr.io/devcontainers/features/rust:1": {},
     "ghcr.io/mrsimonemms/devcontainers/restate:1": {}
   },
   "customizations": {
     "vscode": {
-      "extensions": [],
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml"
+      ],
       "settings": {}
     }
   },
   "containerEnv": {
-    "GIT_REPO": "github.com/mrsimonemms/restate-playground"
+    "GIT_REPO": "github.com/crush-157/rust-restate-playground"
   },
   "forwardPorts": [
+    8080,
     9070
   ]
 }

@@ -8,8 +8,5 @@
       ".github/workflows/*.{yml,yaml}"
     ]
   },
-  "go.lintTool": "golangci-lint",
-  "go.lintFlags": [
-    "--fast"
-  ]
+  "rust-analyzer.check.command": "clippy"
 }

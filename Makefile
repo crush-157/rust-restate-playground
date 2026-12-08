@@ -12,10 +12,29 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-cruft-update:
-ifeq (,$(wildcard .cruft.json))
-	@echo "Cruft not configured"
-else
-	@cruft check || cruft update --skip-apply-ask --refresh-private-variables
-endif
-.PHONY: cruft-update
+SERVICE_URL ?= http://localhost:9080
+
+build:
+	cargo build
+.PHONY: build
+
+lint:
+	cargo fmt --all --check
+	cargo clippy --all-targets -- -D warnings
+.PHONY: lint
+
+test:
+	cargo test
+.PHONY: test
+
+run:
+	cargo run
+.PHONY: run
+
+register:
+	restate --yes deployments register $(SERVICE_URL)
+.PHONY: register
+
+greet:
+	curl -s localhost:8080/Greeter/greet --json '"$(or $(NAME),Restate)"'
+.PHONY: greet

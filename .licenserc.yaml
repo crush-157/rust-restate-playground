@@ -8,16 +8,13 @@ header:
     - "**/tmp"
     - LICENSE
     - "**/.*"
-    - "**/go.*"
+    - "**/target"
+    - Cargo.lock
+    - "**/*.toml"
     - "**/*.{json,md,yml,yaml}"
     - "**/.gitkeep"
   comment: on-failure
-  language:
-    Go:
-      extensions:
-        - ".go"
-      comment_style_id: SlashAsterisk
 
 dependency:
   files:
-    - go.mod # If this is a Go project.
+    - Cargo.toml

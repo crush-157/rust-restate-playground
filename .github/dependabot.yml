@@ -28,9 +28,9 @@ updates:
           - "*"
 
   #
-  # Go modules
+  # Cargo
   #
-  - package-ecosystem: gomod
+  - package-ecosystem: cargo
     directory: /
     schedule:
       interval: weekly
@@ -46,10 +46,10 @@ updates:
 
     labels:
       - dependencies
-      - go
+      - rust
 
     groups:
-      go-dependencies:
+      cargo-dependencies:
         patterns:
           - "*"
 
