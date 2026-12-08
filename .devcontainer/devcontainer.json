@@ -14,5 +14,8 @@
   },
   "containerEnv": {
     "GIT_REPO": "github.com/mrsimonemms/restate-playground"
-  }
+  },
+  "forwardPorts": [
+    9070
+  ]
 }
