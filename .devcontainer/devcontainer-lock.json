@@ -1,5 +1,10 @@
 {
   "features": {
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "1.6.1",
+      "resolved": "ghcr.io/devcontainers/features/rust@sha256:c0ec86ca53160fc71bbf9810d9c87848bf57d235c926e02f56d86da9601928d2",
+      "integrity": "sha256:c0ec86ca53160fc71bbf9810d9c87848bf57d235c926e02f56d86da9601928d2"
+    },
     "ghcr.io/mrsimonemms/devcontainers/restate:1": {
       "version": "1.0.0",
       "resolved": "ghcr.io/mrsimonemms/devcontainers/restate@sha256:6f4fac41bfd922eb2ac492984f5d1182e0ae99931ff82ff9228eb85a99cbdb7d",

@@ -28,24 +28,30 @@ and listens on port `9080` (override with `PORT`).
 1. Run the service:
 
    ```sh
-   make run
+   cargo run
    ```
 
 1. Register it with Restate:
 
    ```sh
-   make register
+   restate deployments register http://localhost:9080
    ```
 
 1. Call the `Greeter` service through the Restate ingress on port `8080`:
 
    ```sh
-   make greet NAME=Ewan
+   curl localhost:8080/Greeter/greet --json '"Ewan"'
    ```
 
 The Restate UI is at <http://localhost:9070>.
 
-Other useful targets: `make build`, `make lint` and `make test`.
+To check the code the same way CI does:
+
+```sh
+cargo fmt --all --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
 
 ## Contributing
 
