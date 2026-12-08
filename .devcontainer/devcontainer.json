@@ -15,7 +15,8 @@
     }
   },
   "containerEnv": {
-    "GIT_REPO": "github.com/crush-157/rust-restate-playground"
+    "GIT_REPO": "github.com/crush-157/rust-restate-playground",
+    "RESTATE_NODE_NAME": "devcontainer"
   },
   "forwardPorts": [
     8080,
